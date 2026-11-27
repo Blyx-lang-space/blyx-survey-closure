@@ -2,7 +2,9 @@
 
 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Long-tailed tit.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- tolerance 3 close 4 repeat 0 close 2 file 0
 ## Try the published project
 
 ```sh
-nest demo survey_closure@0.1.1
+nest demo survey_closure@0.1.2
 blyxc native-run survey_closure-demo/main.blyx
 ```
 
-Install with `nest add survey_closure@0.1.1` and import `vendor::survey_closure::survey_closure`.
+Install with `nest add survey_closure@0.1.2` and import `vendor::survey_closure::survey_closure`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

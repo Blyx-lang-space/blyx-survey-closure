@@ -2,7 +2,7 @@
   "name": "blyx-survey-closure",
   "displayName": "Survey Closure for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance.",
   "license": "MIT",
   "engines": {
