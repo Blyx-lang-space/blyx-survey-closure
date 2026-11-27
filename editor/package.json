@@ -1,0 +1,28 @@
+{
+  "name": "blyx-survey-closure",
+  "displayName": "Survey Closure for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/survey_closure.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-survey-closure.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "survey_closure_start": {
+    "prefix": "survey_closure_start",
+    "body": "survey_closure_start()",
+    "description": "Survey Closure \u00b7 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance."
+  },
+  "survey_closure_step": {
+    "prefix": "survey_closure_step",
+    "body": "survey_closure_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Survey Closure \u00b7 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance."
+  },
+  "survey_closure_command": {
+    "prefix": "survey_closure_command",
+    "body": "survey_closure_command(${1:snapshot})",
+    "description": "Survey Closure \u00b7 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance."
+  },
+  "survey_closure_replay": {
+    "prefix": "survey_closure_replay",
+    "body": "survey_closure_replay(${1:events}, ${2:values})",
+    "description": "Survey Closure \u00b7 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance."
+  },
+  "Import survey_closure": {
+    "prefix": "use_survey_closure",
+    "body": "use vendor::survey_closure::survey_closure;",
+    "description": "Import the installed Survey Closure module"
+  }
+}

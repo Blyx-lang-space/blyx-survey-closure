@@ -1,0 +1,36 @@
+use std::cli;
+use vendor::survey_closure::survey_closure;
+
+fn main() {
+    let mut state = survey_closure_start();
+    state = survey_closure_step(state, "tolerance", 3.0);
+    println!(survey_closure_command(state));
+    state = survey_closure_step(state, "close", 4.0);
+    println!(survey_closure_command(state));
+    state = survey_closure_step(state, "repeat", 0.0);
+    println!(survey_closure_command(state));
+    state = survey_closure_step(state, "close", 2.0);
+    println!(survey_closure_command(state));
+    state = survey_closure_step(state, "file", 0.0);
+    println!(survey_closure_command(state));
+    println!(len(survey_closure_step([], "bad", 0.0)));
+    println!(survey_closure_command(survey_closure_step(survey_closure_start(), "unrecognized", 0.0)));
+    println!(len(survey_closure_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "tolerance");
+    events = args_push(events, "close");
+    events = args_push(events, "repeat");
+    events = args_push(events, "close");
+    events = args_push(events, "file");
+    println!(survey_closure_command(survey_closure_replay(events, [3, 4, 0, 2, 0])));
+    let branch_0 = survey_closure_step([0, 0, 0], "tolerance", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_closure_command(branch_0) == "set_tolerance");
+    let branch_1 = survey_closure_step([1, 0, 0], "close", 1.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && survey_closure_command(branch_1) == "request_resurvey");
+    let branch_2 = survey_closure_step([2, 0, 0], "repeat", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && survey_closure_command(branch_2) == "reopen_traverse");
+    let branch_3 = survey_closure_step([1, 0, 0], "close", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && survey_closure_command(branch_3) == "lock_traverse");
+    let branch_4 = survey_closure_step([3, 0, 0], "file", 0.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && survey_closure_command(branch_4) == "archive_survey");
+}
