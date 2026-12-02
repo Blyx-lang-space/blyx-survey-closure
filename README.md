@@ -4,7 +4,7 @@
 
 Hold a survey traverse for remeasurement if its reported closure error exceeds the selected tolerance.
 
-Maps, environment and scientific acquisition · framework · 0.1.2
+Maps, environment and scientific acquisition · framework · 0.1.3
 
 Framework bird: Long-tailed tit.
 
@@ -49,3 +49,20 @@ blyxc native-run survey_closure-demo/main.blyx
 Install with `nest add survey_closure@0.1.2` and import `vendor::survey_closure::survey_closure`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/survey_closure/verify_install.blyx
+```
+
+On success it prints `survey_closure: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 14 checks from your own Blyx test program, import `vendor::survey_closure::verification` and call `survey_closure_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `survey_closure_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

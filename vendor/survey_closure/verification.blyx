@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use survey_closure;
+
+pub fn survey_closure_verify_install() -> i64 {
+    let mut state = survey_closure_start();
+    state = survey_closure_step(state, "tolerance", 3.0);
+    if (survey_closure_command(state)) != "set_tolerance" { return 1; }
+    state = survey_closure_step(state, "close", 4.0);
+    if (survey_closure_command(state)) != "request_resurvey" { return 2; }
+    state = survey_closure_step(state, "repeat", 0.0);
+    if (survey_closure_command(state)) != "reopen_traverse" { return 3; }
+    state = survey_closure_step(state, "close", 2.0);
+    if (survey_closure_command(state)) != "lock_traverse" { return 4; }
+    state = survey_closure_step(state, "file", 0.0);
+    if (survey_closure_command(state)) != "archive_survey" { return 5; }
+    if (len(survey_closure_step([], "bad", 0.0))) != 0 { return 6; }
+    if (survey_closure_command(survey_closure_step(survey_closure_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(survey_closure_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "tolerance");
+    events = args_push(events, "close");
+    events = args_push(events, "repeat");
+    events = args_push(events, "close");
+    events = args_push(events, "file");
+    if (survey_closure_command(survey_closure_replay(events, [3, 4, 0, 2, 0]))) != "archive_survey" { return 9; }
+    let branch_0 = survey_closure_step([0, 0, 0], "tolerance", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_closure_command(branch_0) == "set_tolerance") != true { return 10; }
+    let branch_1 = survey_closure_step([1, 0, 0], "close", 1.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && survey_closure_command(branch_1) == "request_resurvey") != true { return 11; }
+    let branch_2 = survey_closure_step([2, 0, 0], "repeat", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && survey_closure_command(branch_2) == "reopen_traverse") != true { return 12; }
+    let branch_3 = survey_closure_step([1, 0, 0], "close", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && survey_closure_command(branch_3) == "lock_traverse") != true { return 13; }
+    let branch_4 = survey_closure_step([3, 0, 0], "file", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && survey_closure_command(branch_4) == "archive_survey") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn survey_closure_check_name(code: i64) -> str {
+    if code == 1 { return "tolerance 3.0: set_tolerance"; }
+    if code == 2 { return "close 4.0: request_resurvey"; }
+    if code == 3 { return "repeat 0.0: reopen_traverse"; }
+    if code == 4 { return "close 2.0: lock_traverse"; }
+    if code == 5 { return "file 0.0: archive_survey"; }
+    if code == 6 { return "len(survey_closure_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "survey_closure_command(survey_closure_step(survey_closure_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(survey_closure_replay(args_new(), [1]))"; }
+    if code == 9 { return "survey_closure_command(survey_closure_replay(events, [3, 4, 0, 2, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_closure_command(branch_0) == \"set_tolerance\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && survey_closure_command(branch_1) == \"request_resurvey\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && survey_closure_command(branch_2) == \"reopen_traverse\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && survey_closure_command(branch_3) == \"lock_traverse\""; }
+    if code == 14 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && survey_closure_command(branch_4) == \"archive_survey\""; }
+    ""
+}
