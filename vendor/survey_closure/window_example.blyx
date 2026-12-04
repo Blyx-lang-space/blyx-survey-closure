@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use survey_closure;
+
+fn main() {
+    let initial = survey_closure_cursor();
+    let first = survey_closure_replay_window(initial, 0, args_push(args_new(), "tolerance"), [3.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "tolerance"), "close"), "repeat"), "close"), "file");
+    let values = [3.0, 4.0, 0.0, 2.0, 0.0];
+    let finished = survey_closure_replay_window(first, 0, remaining, values);
+    let repeated = survey_closure_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(survey_closure_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
